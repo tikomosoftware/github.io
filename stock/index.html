@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock | tikomo software</title>
+  <meta name="description" content="ストックした記事やメモの一覧です。">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #243244; background: #f8fafc; font-family: system-ui, -apple-system, 'Noto Sans JP', sans-serif; line-height: 1.8; }
+    a { color: #2563eb; }
+    header { background: white; border-bottom: 1px solid #e2e8f0; }
+    .wrap { width: min(100% - 40px, 960px); margin: auto; }
+    header .wrap { padding: 20px 0; display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .brand { font-weight: 700; color: #243244; text-decoration: none; }
+    main { padding: 64px 0 100px; }
+    .eyebrow { color: #2563eb; letter-spacing: .14em; font-size: .8rem; font-weight: 700; text-transform: uppercase; }
+    h1 { font-size: clamp(2rem, 6vw, 3rem); margin: .2em 0; line-height: 1.3; }
+    .intro { color: #64748b; margin: 0 0 36px; }
+    .list { display: grid; gap: 16px; }
+    .card { display: block; padding: 24px 28px; border: 1px solid #e2e8f0; border-radius: 14px; color: inherit; background: white; text-decoration: none; transition: border-color .2s, transform .2s; }
+    .card:hover { border-color: #93c5fd; transform: translateY(-2px); }
+    .card:focus-visible, a:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+    .tag { font-size: .78rem; font-weight: 700; color: #2563eb; }
+    .card h2 { margin: 5px 0; font-size: 1.15rem; }
+    .card p { margin: 0; color: #64748b; font-size: .9rem; }
+    .filename { overflow-wrap: anywhere; font-size: .78rem !important; margin-top: 12px !important; }
+    .reader { background: white; border: 1px solid #e2e8f0; border-radius: 14px; padding: clamp(22px, 5vw, 48px); overflow-wrap: anywhere; }
+    .back { display: inline-block; margin-bottom: 22px; }
+    .reader h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+    .reader h2 { margin-top: 2em; padding-bottom: .35em; border-bottom: 1px solid #e2e8f0; }
+    .reader h3 { margin-top: 1.7em; }
+    .reader pre { overflow: auto; padding: 16px; background: #f1f5f9; border-radius: 8px; }
+    .reader code { background: #f1f5f9; border-radius: 3px; padding: .1em .25em; }
+    .reader pre code { padding: 0; }
+    .reader table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+    .reader th, .reader td { border: 1px solid #cbd5e1; padding: .5em .75em; text-align: left; }
+    .reader blockquote { border-left: 4px solid #93c5fd; padding-left: 1em; margin-left: 0; color: #64748b; }
+    [hidden] { display: none !important; }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script defer src="stock.js"></script>
+</head>
+<body>
+  <header><div class="wrap"><a class="brand" href="../index.html">tikomo software</a><a href="../index.html">ホームへ</a></div></header>
+  <main class="wrap">
+    <section id="catalog" aria-labelledby="page-title">
+      <p class="eyebrow">Notes &amp; articles</p>
+      <h1 id="page-title">Stock</h1>
+      <p class="intro">記事やメモをまとめています。</p>
+      <div class="list">
+        <a class="card" href="?article=note-article-technical-validation-plan-20261215.md">
+          <span class="tag">記事</span>
+          <h2>本格開発の前に、何を確かめるか</h2>
+          <p>仮想の業務システムを題材に、技術検証の進め方を整理した記事。</p>
+          <p class="filename">note-article-technical-validation-plan-20261215.md</p>
+        </a>
+        <a class="card" href="?article=technical-validation-plan-20261215.md">
+          <span class="tag">計画書</span>
+          <h2>業務システム技術検証計画（たたき台）</h2>
+          <p>本格開発前に確認したい技術的な前提と、検証項目の整理。</p>
+          <p class="filename">technical-validation-plan-20261215.md</p>
+        </a>
+      </div>
+    </section>
+    <section id="view" hidden>
+      <a class="back" href="./">← 一覧に戻る</a>
+      <article class="reader" id="content" aria-live="polite">読み込み中…</article>
+    </section>
+    <noscript><p>本文の表示には JavaScript が必要です。Markdown ファイルは直接開けます。</p><ul><li><a href="note-article-technical-validation-plan-20261215.md">記事</a></li><li><a href="technical-validation-plan-20261215.md">計画書</a></li></ul></noscript>
+  </main>
+</body>
+</html>
