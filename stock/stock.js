@@ -1,5 +1,7 @@
 // 一覧へ記事を追加するときは、index.html のカードとこの配列にファイル名を追加します。
 const articles = [
+  'signalr_webix_jet_complete_guide.md',
+  'signalr_discussion_full_log.md',
   'note-article-technical-validation-plan-20261215.md',
   'technical-validation-plan-20261215.md'
 ];
